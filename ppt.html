@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Based Traffic Congestion Prediction & Smart Signal System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A192F',
+                        darknavy: '#040D1A',
+                        cyan: '#00D2FF',
+                        lightslate: '#8892B0',
+                        lightestslate: '#E6F1FF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #0A192F, #040D1A);
+            color: #E6F1FF;
+            overflow: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .grid-bg {
+            background-image: radial-gradient(rgba(0, 210, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .highlight {
+            color: #00D2FF;
+            font-weight: 600;
+        }
+
+        .glass-panel {
+            background: rgba(17, 34, 64, 0.7);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #8892B0;
+        }
+
+        ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #00D2FF;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+
+<body class="w-screen h-screen flex flex-col grid-bg text-lightestslate">
+
+    <!-- Slide Container -->
+    <div id="presentation"
+        class="flex-grow relative w-full h-full max-w-6xl mx-auto px-8 py-12 flex flex-col justify-center">
+
+        <!-- Slide 1: Title -->
+        <div class="slide active flex-col items-center text-center">
+            <div
+                class="inline-block px-4 py-1 rounded-full border border-cyan/30 bg-cyan/10 text-cyan text-sm font-semibold mb-6 tracking-wider">
+                HACKATHON PITCH DECK
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6">
+                AI-Based <span class="text-cyan">Traffic Congestion Prediction</span><br>& Smart Signal System
+            </h1>
+            <p class="text-xl text-lightslate mb-12 italic">"Smart Traffic Management using AI & Data Science"</p>
+            <div class="glass-panel px-8 py-4 rounded-xl inline-block">
+                <p class="text-lg"><span class="text-lightslate">Team:</span> <span
+                        class="font-semibold text-white">[Your Team Name]</span></p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Problem Statement -->
+        <div class="slide flex-col justify-center">
+            <h2 class="text-4xl font-bold mb-10 border-l-4 border-cyan pl-4">Problem Statement</h2>
+            <div class="grid grid-cols-2 gap-12 items-center">
+                <div>
+                    <ul class="text-xl space-y-4">
+                        <li><span class="highlight">Urban Gridlock:</span> Cities are paralyzed by exponential vehicle
+                            growth.</li>
+                        <li><span class="highlight">Economic Drain:</span> Billions lost annually due to productivity
+                            delays.</li>
+                        <li><span class="highlight">Environmental Impact:</span> Idling engines cause massive fuel waste
+                            and CO2 emissions.</li>
+                        <li><span class="highlight">Emergency Delays:</span> Ambulances and fire trucks are frequently
+                            trapped, risking lives.</li>
+                    </ul>
+                </div>
+                <div class="glass-panel p-8 rounded-2xl flex flex-col items-center justify-center text-center">
+                    <i class="fas fa-car-side text-6xl text-red-500 mb-4"></i>
+                    <i class="fas fa-traffic-light text-6xl text-red-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-white mt-4">The Root Cause</h3>
+                    <p class="text-lightslate mt-2">Current infrastructure cannot handle dynamic, unpredictable traffic
+                        patterns.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Existing Solutions & Gaps -->
+        <div class="slide flex-col justify-center">
+            <h2 class="text-4xl font-bold mb-10 border-l-4 border-cyan pl-4">Existing Solutions & Gaps</h2>
+            <div class="grid grid-cols-3 gap-6">
+                <div class="glass-panel p-8 rounded-xl">
+                    <i class="fas fa-stopwatch text-4xl text-cyan mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3 text-white">Rigid Timers</h3>
+                    <p class="text-lightslate">Traditional traffic signals operate on fixed time intervals, ignoring
+                        real-time conditions.</p>
+                </div>
+                <div class="glass-panel p-8 rounded-xl">
+                    <i class="fas fa-compress-arrows-alt text-4xl text-cyan mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3 text-white">No Adaptability</h3>
+                    <p class="text-lightslate">Cannot adjust to sudden bottlenecks, accidents, or severe weather
+                        changes.</p>
+                </div>
+                <div class="glass-panel p-8 rounded-xl">
+                    <i class="fas fa-chart-line text-4xl text-cyan mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3 text-white">Zero Prediction</h3>
+                    <p class="text-lightslate">Current systems are reactive. Complete lack of predictive analytics to
+                        route traffic before jams peak.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Proposed Solution -->
+        <div class="slide flex-col justify-center">
+            <h2 class="text-4xl font-bold mb-10 border-l-4 border-cyan pl-4">Proposed Solution</h2>
+            <div class="grid grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center">
+                    <div class="relative w-64 h-64">
+                        <i class="fas fa-brain text-8xl text-cyan absolute top-0 left-0 animate-pulse"></i>
+                        <i class="fas fa-network-wired text-6xl text-white absolute bottom-0 right-0"></i>
+                    </div>
+                </div>
+                <div>
+                    <ul class="text-xl space-y-6">
+                        <li><span class="highlight">AI Congestion Prediction:</span> Forecasting traffic density before
+                            bottlenecks form.</li>
+                        <li><span class="highlight">Dynamic Signal Control:</span> Signals that adapt autonomously to
+                            live traffic flow.</li>
+                        <li><span class="highlight">Emergency Prioritization:</span> Pre-emptive "green corridors" for
+                            critical response vehicles.</li>
+                        <li><span class="highlight">Data-Driven Intelligence:</span> Transforming raw city data into
+                            actionable management.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: System Architecture -->
+        <div class="slide flex-col justify-center">
+            <h2 class="text-4xl font-bold mb-12 border-l-4 border-cyan pl-4">System Architecture</h2>
+            <div class="flex justify-between items-center w-full px-4 relative">
+                <!-- Connecting Line -->
+                <div class="absolute top-1/2 left-0 w-full h-1 bg-cyan/30 -z-10 transform -translate-y-1/2"></div>
+
+                <!-- Nodes -->
+                <div class="glass-panel p-6 rounded-xl flex flex-col items-center w-48 text-center bg-navy z-10">
+                    <i class="fas fa-database text-3xl text-cyan mb-3"></i>
+                    <span class="font-bold">1. Data Collection</span>
+                    <span class="text-sm text-lightslate mt-2">APIs & Sensors</span>
+                </div>
+                <i class="fas fa-arrow-right text-2xl text-cyan z-10 bg-darknavy px-2"></i>
+                <div class="glass-panel p-6 rounded-xl flex flex-col items-center w-48 text-center bg-navy z-10">
+                    <i class="fas fa-robot text-3xl text-cyan mb-3"></i>
+                    <span class="font-bold">2. ML Model</span>
+                    <span class="text-sm text-lightslate mt-2">Prediction Engine</span>
+                </div>
+                <i class="fas fa-arrow-right text-2xl text-cyan z-10 bg-darknavy px-2"></i>
+                <div class="glass-panel p-6 rounded-xl flex flex-col items-center w-48 text-center bg-navy z-10">
+                    <i class="fas fa-server text-3xl text-cyan mb-3"></i>
+                    <span class="font-bold">3. Backend Server</span>
+                    <span class="text-sm text-lightslate mt-2">Logic & Routing</span>
+                </div>
+                <i class="fas fa-arrow-right text-2xl text-cyan z-10 bg-darknavy px-2"></i>
+                <div class="glass-panel p-6 rounded-xl flex flex-col items-center w-48 text-center bg-navy z-10">
+                    <i class="fas fa-traffic-light text-3xl text-cyan mb-3"></i>
+                    <span class="font-bold">4. Smart Control</span>
+                    <span class="text-sm text-lightslate mt-2">Signal Actuation</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Data Collection & ML Model -->
+        <div class="slide flex-col justify-center">
+            <h2 class="text-4xl font-bold mb-10 border-l-4 border-cyan pl-4">Data & Machine Learning</h2>
+            <div class="grid grid-cols-2 gap-8">
+                <div class="glass-panel p-8 rounded-xl border-t-4 border-t-cyan">
+                    <h3 class="text-2xl font-bold mb-4"><i class="fas fa-cloud-download-alt mr-2 text-cyan"></i> Data
+                        Collection</h3>
+                    <ul class="text-lg">
+                        <li><span class="highlight">Traffic Datasets:</span> Historical density (Kaggle/APIs).</li>
+                        <li><span class="highlight">Temporal Features:</span> Time of day, day of week, holidays.</li>
+                        <li><span class="highlight">Environmental:</span> Weather conditions impacting speed.</li>
+                        <li><span class="highlight">Live Inputs:</span> Simulated or real-world sensor streams.</li>
+                    </ul>
+                </div>
+                <div class="glass-panel p-8 rounded-xl border-t-4 border-t-purple-500">
+                    <h3 class="text-2xl font-bold mb-4"><i class="fas fa-project-diagram mr-2 text-purple-500"></i> ML
+                        Model</h3>
+                    <ul class="text-lg">
+                        <li><span class="highlight">Algorithm:</span> Random Forest Regressor / XGBoost.</li>
+                        <li><span class="highlight">Input Features:</span> [Density, Hour, Weather, Capacity].</li>
+                        <li><span class="highlight">Output:</span> Congestion Level (Low, Med, High, Critical).</li>
+                        <li><span class="highlight">Continuous Learning:</span> Periodic retraining on new data.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Tech Stack -->
+        <div class="slide flex-col justify-center">
+            <h2 class="text-4xl font-bold mb-10 border-l-4 border-cyan pl-4">Tech Stack</h2>
+            <div class="grid grid-cols-4 gap-6 text-center">
+                <div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center h-40">
+                    <i class="fab fa-python text-5xl text-blue-400 mb-3"></i>
+                    <span class="font-bold">Python / Pandas</span>
+                    <span class="text-xs text-lightslate">Data Science</span>
+                </div>
+                <div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center h-40">
+                    <i class="fas fa-pepper-hot text-5xl text-red-500 mb-3"></i>
+                    <span class="font-bold">Flask / FastAPI</span>
+                    <span class="text-xs text-lightslate">Backend Server</span>
+                </div>
+                <div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center h-40">
+                    <i class="fab fa-react text-5xl text-cyan mb-3"></i>
+                    <span class="font-bold">React.js</span>
+                    <span class="text-xs text-lightslate">Frontend UI</span>
+                </div>
+                <div class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center h-40">
+                    <i class="fas fa-leaf text-5xl text-green-500 mb-3"></i>
+                    <span class="font-bold">MongoDB</span>
+                    <span class="text-xs text-lightslate">Database</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: UI/UX & Key Features -->
+        <div class="slide flex-col justify-center">
+            <h2 class="text-4xl font-bold mb-10 border-l-4 border-cyan pl-4">Dashboard & Key Features</h2>
+            <div class="grid grid-cols-2 gap-8 items-center">
+                <div>
+                    <ul class="text-xl space-y-4">
+                        <li><span class="highlight">Live Map View:</span> Real-time heatmaps of city congestion.</li>
+                        <li><span class="highlight">Smart Automation:</span> Auto-adjusting light phases.</li>
+                        <li><span class="highlight">Alert Panel:</span> Instant notifications for critical bottlenecks.
+                        </li>
+                        <li><span class="highlight">Emergency Detection:</span> Auto-clearing paths for ambulances.</li>
+                    </ul>
+                </div>
+                <div class="glass-panel p-2 rounded-xl border border-cyan/30">
+                    <!-- Mockup UI -->
+                    <div class="bg-navy w-full h-64 rounded-lg flex flex-col overflow-hidden">
+                        <div class="bg-darknavy h-8 w-full flex items-center px-4 space-x-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <span class="ml-4 text-xs text-lightslate">Smart Traffic Dashboard</span>
+                        </div>
+                        <div class="flex-grow p-4 flex gap-4">
+                            <div class="w-2/3 bg-slate-800 rounded grid place-items-center text-lightslate text-sm">
+                                [ Live Heatmap / Map ]
+                            </div>
+                            <div class="w-1/3 flex flex-col gap-2">
+                                <div class="bg-red-900/50 text-red-200 text-xs p-2 rounded border border-red-500/50">
+                                    Alert: Ambulance at Jct 4</div>
+                                <div class="bg-cyan/20 text-cyan text-xs p-2 rounded">Jct 1: Green (45s)</div>
+                                <div class="bg-cyan/20 text-cyan text-xs p-2 rounded">Jct 2: Red (12s)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Impact & Future Scope -->
+        <div class="slide flex-col justify-center">
+            <h2 class="text-4xl font-bold mb-10 border-l-4 border-cyan pl-4">Impact & Future Scope</h2>
+            <div class="grid grid-cols-2 gap-8">
+                <div class="glass-panel p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4 text-cyan">The Impact</h3>
+                    <ul class="text-lg">
+                        <li><span class="highlight text-white">Reduced Travel Time:</span> Getting citizens home faster.
+                        </li>
+                        <li><span class="highlight text-white">Lower Emissions:</span> Reducing carbon footprint via
+                            less idling.</li>
+                        <li><span class="highlight text-white">Saves Lives:</span> Faster emergency transit when seconds
+                            matter.</li>
+                    </ul>
+                </div>
+                <div class="glass-panel p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-400">Future Scope</h3>
+                    <ul class="text-lg">
+                        <li><span class="highlight text-white">IoT Sensors:</span> Embedded road sensors for hyper-local
+                            accuracy.</li>
+                        <li><span class="highlight text-white">CCTV & CV:</span> Computer Vision (YOLO) to count
+                            physical cars.</li>
+                        <li><span class="highlight text-white">V2I Comm:</span> Vehicle-to-Infrastructure communication.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Conclusion -->
+        <div class="slide flex-col items-center justify-center text-center">
+            <i class="fas fa-road text-6xl text-cyan mb-8"></i>
+            <h2 class="text-5xl font-bold mb-6">"Driving the future with AI-powered traffic intelligence."</h2>
+            <h3 class="text-3xl text-lightslate mb-8">Thank You!</h3>
+            <div class="flex space-x-6 text-xl text-cyan">
+                <span><i class="fas fa-question-circle mr-2"></i> Q&A</span>
+                <span><i class="fab fa-github mr-2"></i> /YourRepo</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="absolute bottom-6 left-0 w-full flex justify-between px-12 items-center">
+        <span class="text-lightslate text-sm font-mono">Slide <span id="currentNum">1</span> / <span
+                id="totalNum">10</span></span>
+        <div class="space-x-4">
+            <button onclick="prevSlide()"
+                class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded transition"><i
+                    class="fas fa-chevron-left"></i> Prev</button>
+            <button onclick="nextSlide()"
+                class="px-4 py-2 bg-cyan hover:bg-blue-400 text-navy font-bold rounded transition">Next <i
+                    class="fas fa-chevron-right"></i></button>
+        </div>
+        <span class="text-lightslate text-xs">Use Arrow Keys to Navigate</span>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+
+        totalNumEl.innerText = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) slide.classList.add('active');
+            });
+            currentNumEl.innerText = index + 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+
+</html>
